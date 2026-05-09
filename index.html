@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detector</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .container { max-width: 600px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #0d6efd; margin-bottom: 20px; }
+        #system_response { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <h1>Emotion Detector</h1>
+    <p>Enter a statement to analyze its emotional tone.</p>
+    
+    <div class="mb-3">
+        <textarea id="textToAnalyze" class="form-control" rows="4" placeholder="Type something here..."></textarea>
+    </div>
+    
+    <button onclick="runSentimentAnalysis()" class="btn btn-primary w-100">Analyze Emotion</button>
+    
+    <div id="system_response">
+        <!-- Results from server.py will appear here -->
+    </div>
+</div>
+
+<script>
+    function runSentimentAnalysis() {
+        let textToAnalyze = document.getElementById("textToAnalyze").value;
+        let responseDiv = document.getElementById("system_response");
+
+        // Clear previous response
+        responseDiv.innerHTML = "Analyzing...";
+
+        // Fetch data from our Flask server
+        fetch(`/emotionDetector?textToAnalyze=${encodeURIComponent(textToAnalyze)}`)
+            .then(response => response.text())
+            .then(data => {
+                responseDiv.innerHTML = data;
+            })
+            .catch(error => {
+                responseDiv.innerHTML = "Error: Could not reach the server.";
+                console.error('Error:', error);
+            });
+    }
+</script>
+
+</body>
+</html>
